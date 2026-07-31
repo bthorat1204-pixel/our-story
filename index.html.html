@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#183620" />
+  <title>for you · a little piece of us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#28492d;--deep:#15311c;--moss:#62825e;--leaf:#8fac7b;--mint:#b8cf9c;
+      --olive:#73864d;--clay:#c99b7f;--rose:#d6aa9b;--lilac:#b6a5bd;--paper:#6d805b;
+      --frame:#526f4d;--ink:#223324;--night:#102519;--text:#efe6c8;--muted:#c1c7a7;
+      --serif:"Cormorant Garamond",serif;--body:"EB Garamond",serif;--script:"Parisienne",cursive;--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--forest);color:var(--text);font-family:var(--body);font-size:18px;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    ::selection{background:var(--mint);color:var(--deep)}
+
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E")}
+    .top-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:120}.top-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--leaf),var(--rose),var(--mint),var(--leaf))}
+    .music-box{position:fixed;right:22px;bottom:22px;z-index:100}.music-box button{border:1px solid rgba(216,228,188,.32);background:rgba(31,64,37,.88);color:#e1e5c6;border-radius:999px;padding:11px 14px;font-family:var(--serif);font-style:italic;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.16);backdrop-filter:blur(8px)}.music-box button span{margin-left:6px}.music-box button.playing{background:rgba(79,111,74,.95);color:#f0e6c8}.music-box .music-error{display:none;position:absolute;right:0;bottom:50px;width:300px;padding:9px 11px;border-radius:8px;background:rgba(55,35,28,.94);color:#eadbc8;font:13px/1.4 var(--body)}.music-box.error .music-error{display:block}
+
+    .petals{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}.petal{position:absolute;top:-9vh;left:var(--x);width:var(--w);height:var(--h);opacity:0;animation:fall var(--t) linear var(--d) infinite}.petal::before{content:"";display:block;width:100%;height:100%;border-radius:80% 15% 75% 25%;background:radial-gradient(circle at 65% 30%,#d7e6ba 0 12%,var(--mint) 34%,var(--leaf) 70%,var(--moss) 100%);transform:rotate(var(--r));box-shadow:0 2px 4px rgba(0,0,0,.12)}
+    @keyframes fall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0)}10%{opacity:var(--o)}48%{opacity:var(--o);transform:translate3d(var(--s),48vh,0) rotate(150deg)}84%{opacity:calc(var(--o)*.7);transform:translate3d(calc(var(--s)*-.55),94vh,0) rotate(290deg)}100%{opacity:0;transform:translate3d(var(--s),115vh,0) rotate(360deg)}}
+
+    header{position:absolute;top:0;left:0;right:0;z-index:50;padding:28px 32px;display:flex;align-items:center;justify-content:space-between}.mark{font-family:var(--script);font-size:32px;color:#dfe6c8;transform:rotate(-4deg)}.date{font-family:var(--serif);font-style:italic;font-size:16px;color:#cfd7b6}
+    .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:105px 28px 70px;overflow:hidden;background:radial-gradient(circle at 74% 25%,rgba(184,207,156,.22),transparent 23%),radial-gradient(circle at 16% 72%,rgba(214,170,155,.14),transparent 18%),linear-gradient(145deg,#587a56 0%,#375f3e 35%,#1c3c24 100%)}.hero-frame{position:absolute;inset:23px;border:1px solid rgba(216,228,188,.2)}.hero-inner{position:relative;z-index:3;width:min(100%,var(--max));display:grid;grid-template-columns:1.05fr .95fr;gap:62px;align-items:center}.hero-copy{padding-left:4vw;position:relative}.hero-copy::before{content:"♡";position:absolute;left:0;top:-40px;font-family:var(--script);font-size:47px;color:var(--rose);transform:rotate(-12deg)}.kicker{font-family:var(--serif);font-style:italic;font-size:22px;color:#dce3bd;margin-bottom:24px}.kicker::before{content:"— ";color:var(--rose)}h1{font-family:var(--serif);font-weight:500;font-size:clamp(70px,9.4vw,144px);line-height:.79;letter-spacing:-.045em;margin:0;color:#efe6c8}.hero-copy h1 em{font-family:var(--script);font-style:normal;color:#cfe4ad;font-size:1.08em;letter-spacing:0}.hero-note{max-width:510px;margin:30px 0 0;color:#d0d8b6;font-size:20px;line-height:1.62}.hero-date{margin-top:24px;font-family:var(--serif);font-style:italic;font-size:17px;color:#cad3ae}.hero-photo{position:relative;padding:11px 11px 46px;background:#617556;box-shadow:0 24px 50px rgba(0,0,0,.28);transform:rotate(2.2deg);max-width:460px;justify-self:end}.hero-photo::before{content:"";position:absolute;left:27%;right:27%;top:-10px;height:24px;background:rgba(214,170,155,.68);transform:rotate(-4deg);mix-blend-mode:multiply;z-index:3}.hero-photo img{aspect-ratio:4/5;filter:saturate(.7) sepia(.05)}.hero-caption{position:absolute;left:15px;bottom:9px;font-family:var(--script);font-size:26px;color:#d9e0bc;transform:rotate(-3deg)}
+
+    section{position:relative;padding:125px 26px;color:var(--ink);background:#cad5ad;z-index:3;border-bottom:1px solid rgba(39,67,43,.15)}section:nth-of-type(even){background:#c7ad83}.wrap{width:min(100%,var(--max));margin:0 auto}.section-label{font-family:var(--script);font-size:31px;color:#3f6745;margin-bottom:8px}.section-label span{font-family:var(--serif);font-style:italic;font-size:18px;margin-left:8px;color:#54674d}.section-title{font-family:var(--serif);font-size:clamp(56px,7vw,96px);line-height:.85;font-weight:500;letter-spacing:-.035em;margin:0;max-width:900px;color:#29412d}.section-sub{font-size:20px;line-height:1.65;max-width:580px;margin:23px 0 0;color:#526450}
+
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:65px}.tall-card{position:relative;width:min(100%,430px);padding:12px 12px 46px;background:#607b59;box-shadow:0 17px 32px rgba(40,52,37,.2);transform:rotate(-1.8deg);justify-self:center}.tall-card::before{content:"";position:absolute;top:-9px;left:27%;right:27%;height:22px;background:rgba(197,183,202,.5);transform:rotate(2deg);mix-blend-mode:multiply}.tall-card img{aspect-ratio:4/5;filter:saturate(.67) sepia(.05)}.card-note{position:absolute;left:15px;bottom:8px;font-family:var(--script);font-size:25px;color:#d8e2ba;transform:rotate(-2deg)}.intro-copy{padding-top:28px}.intro-copy p{font-size:21px;line-height:1.7;color:#465e47;max-width:510px;margin:0 0 24px}.pull{font-family:var(--serif);font-style:italic;font-size:clamp(35px,4.2vw,58px);line-height:1;color:#355337;margin-top:52px}.pull em{font-family:var(--script);font-style:normal;color:#567853;font-size:1.08em}
+
+    .photo-gallery{margin-top:72px;display:flex;flex-direction:column;align-items:center;gap:42px;position:relative;padding:10px 0 30px}.mini-wall{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;gap:34px;position:relative}.flower-frame{position:relative;width:min(76%,560px);padding:15px 15px 48px;background:#c6bd99;box-shadow:0 14px 28px rgba(28,45,29,.24);z-index:1;clip-path:polygon(1% 2%,6% 0,13% 2%,21% 0,29% 2%,39% 0,48% 2%,59% 0,67% 2%,76% 0,84% 2%,94% 1%,99% 5%,98% 14%,100% 21%,98% 31%,100% 42%,98% 52%,100% 64%,98% 74%,100% 84%,97% 95%,92% 98%,81% 97%,72% 100%,61% 98%,50% 100%,41% 98%,31% 100%,21% 97%,12% 99%,4% 96%,1% 89%,2% 79%,0 68%,2 57%,0 46%,2 36%,0 25%,2 15%)}.flower-frame img{width:100%;aspect-ratio:16/10;filter:saturate(.68) sepia(.04);border:4px solid #597455;background:#3c533e}.flower-frame figcaption{position:absolute;bottom:9px;left:16px;font-family:var(--script);font-size:21px;color:#50634b}.flower-frame.rose{background:#bca98a}.flower-frame.sage{background:#b3ba91}.flower-frame.lilac{background:#aaa38e}.flower-frame.moss{background:#9fab87}.flower-frame.blush{background:#bea18a}.flower-frame:nth-child(1){transform:rotate(-1.8deg);margin-left:-8%;margin-right:auto}.flower-frame:nth-child(2){transform:rotate(1.4deg);margin-right:-8%;margin-left:auto}.flower-frame:nth-child(3){transform:rotate(-1deg);margin-left:-4%;margin-right:auto}.flower-frame:nth-child(4){transform:rotate(1.8deg);margin-right:-5%;margin-left:auto}.flower-frame:nth-child(5){transform:rotate(-1.3deg);margin-left:-10%;margin-right:auto}.flower-frame:nth-child(6){transform:rotate(1deg);margin-right:-7%;margin-left:auto}.flower-frame::after{content:"";position:absolute;inset:-2px;border:2px solid rgba(242,231,197,.45);pointer-events:none;clip-path:inherit}.flower-frame::before{content:"";position:absolute;left:18%;right:18%;top:-9px;height:23px;background:rgba(171,157,122,.62);transform:rotate(-3deg);mix-blend-mode:multiply;z-index:5}.flower-border{position:absolute;inset:-24px;pointer-events:none;z-index:6}.flower-border::before,.flower-border::after{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#d6aa54 0 9%,transparent 10%),conic-gradient(from 8deg,#d6a58d 0 12%,transparent 12% 19%,#cf9583 19% 31%,transparent 31% 38%,#dbb08d 38% 51%,transparent 51% 58%,#cb8f80 58% 71%,transparent 71% 78%,#d7a18a 78% 90%,transparent 90%);filter:drop-shadow(0 2px 2px rgba(55,45,32,.18))}.flower-border::before{left:-7px;top:-8px;transform:rotate(-12deg)}.flower-border::after{right:-5px;bottom:-11px;transform:rotate(10deg)}.flower-frame:hover{z-index:10;transform:translateY(-4px) rotate(var(--tilt,0deg));box-shadow:0 21px 38px rgba(28,45,29,.29)}.flower-frame:nth-child(1){--tilt:-1.8deg}.flower-frame:nth-child(2){--tilt:1.4deg}.flower-frame:nth-child(3){--tilt:-1deg}.flower-frame:nth-child(4){--tilt:1.8deg}.flower-frame:nth-child(5){--tilt:-1.3deg}.flower-frame:nth-child(6){--tilt:1deg}
+
+    .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:68px}.reason{min-height:328px;padding:29px 27px 27px;background:#6f825f;color:#203321;border:1px solid rgba(230,236,203,.15);box-shadow:5px 7px 0 rgba(38,64,40,.16);position:relative}.reason:nth-child(2){transform:translateY(18px) rotate(.7deg);background:#79856a}.reason:nth-child(3){transform:rotate(-1deg);background:#8a6e5f}.reason-no{font-family:var(--script);font-size:29px;color:#d5e2b9}.reason h3{font-family:var(--serif);font-size:40px;line-height:.93;font-weight:500;margin:63px 0 20px;color:#203222}.reason p{font-size:18px;line-height:1.66;color:#324936;margin:0}
+
+    .story{background:#cad5ad!important}.story-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:85px;margin-top:70px}.story-intro{padding-top:25px}.year{font-family:var(--script);font-size:49px;color:#4b704f;transform:rotate(-4deg);display:inline-block}.story-intro p{font-size:20px;line-height:1.7;color:#536450;max-width:360px}.timeline{border-top:1px dashed rgba(66,99,67,.35)}.event{display:grid;grid-template-columns:145px 1fr;gap:28px;padding:34px 0;border-bottom:1px dashed rgba(66,99,67,.35);position:relative}.event-date{font-family:var(--script);font-size:24px;color:#4f754f}.event h3{font-family:var(--serif);font-size:42px;line-height:.95;font-weight:500;margin:0 0 10px;color:#2d4530}.event p{font-size:18px;line-height:1.67;color:#536350;margin:0}.event::after{content:"·";position:absolute;right:2px;top:30px;font-size:30px;color:var(--rose)}
+
+    .letter{background:#c7ad83!important}.letter-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:78px;align-items:center;margin-top:70px}.letter-photo{position:relative;padding:10px 10px 43px;background:#637b5b;box-shadow:0 17px 32px rgba(40,52,37,.18);transform:rotate(1.4deg)}.letter-photo img{aspect-ratio:4/5;filter:saturate(.64) sepia(.07)}.letter-photo::before{content:"a little piece of us";position:absolute;left:13px;bottom:8px;font-family:var(--script);font-size:23px;color:#d9e2bd;transform:rotate(-3deg)}.letter-paper{position:relative;padding:66px 62px 56px;background:#8c7b55;box-shadow:8px 11px 0 rgba(56,76,55,.16),0 24px 45px rgba(40,52,37,.16);transform:rotate(-1.2deg);color:#263325}.letter-paper::before{content:"";position:absolute;inset:12px;border:1px solid rgba(236,230,196,.18);pointer-events:none}.letter-paper .small{font-family:var(--serif);font-style:italic;font-size:17px;color:#d5dcb8}.letter-paper h3{font-family:var(--script);font-size:58px;font-weight:400;color:#e1e4c5;margin:15px 0 24px}.letter-paper p{font-family:var(--body);font-size:22px;line-height:1.52;color:#e0dfc2;margin:0 0 20px}.sig{font-family:var(--script);font-size:36px;color:#d4deb9;margin-top:34px}.sig-date{font-family:var(--serif);font-style:italic;color:#d2d7b9;font-size:15px;margin-top:8px}
+
+    .ending{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:150px 25px;background:radial-gradient(circle at 50% 36%,rgba(184,207,156,.22),transparent 24%),radial-gradient(circle at 17% 75%,rgba(214,170,155,.14),transparent 20%),#21472a!important;color:var(--text)}.ending .section-label{color:#c7d9ab}.ending h2{font-family:var(--serif);font-size:clamp(72px,10vw,145px);line-height:.77;letter-spacing:-.045em;font-weight:500;margin:0;color:#efe6c8}.ending h2 em{font-family:var(--script);font-style:normal;color:#cfe3ac;font-size:1.07em}.ending p{max-width:520px;margin:38px auto 0;color:#d2d9b9;font-size:20px;line-height:1.65}.ending a{display:inline-block;margin-top:32px;font-family:var(--serif);font-style:italic;font-size:18px;border-bottom:1px solid rgba(230,239,211,.35);padding-bottom:7px}.ending .section-label span{color:#bcc9a1}
+    footer{background:var(--forest);color:#8fa080;padding:28px 18px 36px;text-align:center;border-top:1px solid rgba(184,207,156,.12);font-family:var(--body);font-size:15px;letter-spacing:.02em}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1)}.reveal.show{opacity:1;transform:none}.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}
+
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;gap:45px}.hero-copy{padding-left:25px}.hero-photo{justify-self:center;width:min(94%,430px)}
+      section{padding:100px 18px}.intro-grid,.letter-grid,.story-grid{grid-template-columns:1fr;gap:45px}
+      .mini-wall{width:min(100%,680px);gap:28px}.flower-frame{width:min(88%,540px)}
+      .reasons{grid-template-columns:1fr;gap:14px}.reason:nth-child(2){transform:rotate(.7deg)}.event{grid-template-columns:1fr;gap:8px}.letter-paper{padding:53px 29px 48px}
+    }
+    @media(max-width:560px){
+      body{font-size:17px}.hero{padding:105px 16px 55px}.hero-frame{inset:13px}.hero h1{font-size:64px}.hero-note{font-size:18px}.flower-frame{width:min(94%,500px)}.section-title{font-size:54px}.section-sub{font-size:18px}.intro-copy p,.letter-paper p{font-size:20px}.pull{font-size:39px}.reason h3{font-size:38px}.ending h2{font-size:67px}.music-box{right:12px;bottom:12px;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:flex-end}.music-box .music-error{right:0;bottom:46px;width:min(300px,calc(100vw - 24px))}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="top-progress"><i id="progress"></i></div>
+
+  <div class="petals" aria-hidden="true">
+    <i class="petal" style="--x:7%;--w:10px;--h:16px;--t:18s;--d:-4s;--s:48px;--r:-15deg;--o:.45"></i>
+    <i class="petal" style="--x:18%;--w:8px;--h:13px;--t:21s;--d:-11s;--s:-56px;--r:28deg;--o:.28"></i>
+    <i class="petal" style="--x:34%;--w:12px;--h:18px;--t:19s;--d:-7s;--s:64px;--r:42deg;--o:.38"></i>
+    <i class="petal" style="--x:53%;--w:9px;--h:14px;--t:23s;--d:-15s;--s:-44px;--r:-8deg;--o:.32"></i>
+    <i class="petal" style="--x:68%;--w:13px;--h:19px;--t:20s;--d:-9s;--s:52px;--r:64deg;--o:.3"></i>
+    <i class="petal" style="--x:82%;--w:8px;--h:13px;--t:16s;--d:-13s;--s:-60px;--r:14deg;--o:.34"></i>
+    <i class="petal" style="--x:94%;--w:10px;--h:16px;--t:22s;--d:-2s;--s:42px;--r:35deg;--o:.27"></i>
+  </div>
+
+  <div class="music-box" aria-label="Music player">
+    <button id="musicBtn" type="button" aria-label="Play our song">♫ <span>our song</span></button>
+    <div id="musicError" class="music-error" role="status" aria-live="polite">Put your MP3 at <b>music/our-song.mp3</b> beside index.html.</div>
+    <audio id="ourSong" preload="metadata">
+      <source src="music/our-song.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <header>
+    <a class="mark" href="#top">for you</a>
+    <div class="date">21 May 2026 · 01 August 2026</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-frame"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal show">
+          <div class="kicker">a little something i made for you</div>
+          <h1>for the girl who was once my classmate, and somehow became <em>my person.</em></h1>
+          <p class="hero-note">We knew each other long before we started dating. We were classmates from 11th standard, and somewhere between all those ordinary days, I started feeling something more. I finally told you how I felt, and at first you said we could stay friends. Honestly, I thought that was still better than having nothing. But somehow, in just a few days, everything changed. You saw the effort I was making, you understood what I meant, and on 21 May, our story became something more than friendship.</p>
+          <div class="hero-date">21 May · the day we became us</div>
+        </div>
+        <figure class="hero-photo reveal show delay-2">
+          <img src="images/her-4.png" alt="Replace with her favorite photo">
+          <figcaption class="hero-caption">my favorite person</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="her">
+      <div class="wrap">
+        <div class="section-label reveal">01 <span>her</span></div>
+        <h2 class="section-title reveal">There is a lot I could say about you.</h2>
+        <p class="section-sub reveal">But the best parts are probably the small ones — the things only I would notice.</p>
+        <div class="intro-grid">
+          <figure class="tall-card reveal"><img src="images/her-3.jpg" alt="Replace with a photo of her"><figcaption class="card-note">this one makes me smile</figcaption></figure>
+          <div class="intro-copy reveal delay-1">
+            <p data-edit="her-paragraph-1">I think one of the things I love most about you is how comfortable you can be with me. You don't always have to explain yourself or make everything perfect. You can just be yourself, tell me things, sit with me, check on me, and let me be part of whatever is on your mind. That kind of comfort means more to me than I know how to explain.</p>
+            <p data-edit="her-paragraph-2">I love your eyes. I love the way you talk to me, especially in those moments when your voice feels softer and everything around us seems to slow down. And I love the little things you do without thinking about them — checking on me, telling me things, and even putting your hand in my hair. Those moments feel calm, safe, and somehow like home.</p>
+            <div class="pull">I love the way you make being <em>together</em> feel easy.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="wrap">
+        <div class="section-label reveal">02 <span>photographs</span></div>
+        <h2 class="section-title reveal">A little collection of moments.</h2>
+        <p class="section-sub reveal">A few pieces of our story — the ordinary days, the best days, and the little memories I don't want to forget.</p>
+        <div class="photo-gallery">
+          <div class="mini-wall">
+            <figure class="flower-frame reveal"><span class="flower-border"></span><img src="images/her-1.jpg" alt="Replace with memory one"><figcaption>the person behind all my favorite memories</figcaption></figure>
+            <figure class="flower-frame rose reveal delay-1"><span class="flower-border"></span><img src="images/her-7.jpg" alt="Replace with memory two"><figcaption>6 June · our first date as us</figcaption></figure>
+            <figure class="flower-frame sage reveal delay-2"><span class="flower-border"></span><img src="images/her-5.jpg" alt="Replace with memory three"><figcaption>the day it stopped feeling ordinary</figcaption></figure>
+            <figure class="flower-frame lilac reveal"><span class="flower-border"></span><img src="images/her-2.jpg" alt="Replace with memory four"><figcaption>one of the days I wish I could replay</figcaption></figure>
+            <figure class="flower-frame moss reveal delay-1"><span class="flower-border"></span><img src="images/her-6.jpg" alt="Replace with memory five"><figcaption>the little things I keep</figcaption></figure>
+            <figure class="flower-frame blush reveal delay-2"><span class="flower-border"></span><img src="images/her-8.jpg" alt="Replace with memory six"><figcaption>and somehow, still my favorite</figcaption></figure>
+            <figure class="flower-frame moss reveal"><span class="flower-border"></span><img src="images/her-9.jpg" alt="Replace with memory seven"><figcaption>one more little memory</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-label reveal">03 <span>why you</span></div>
+        <h2 class="section-title reveal">The little things I love about you.</h2>
+        <p class="section-sub reveal">There are big reasons, but most of the time, the reasons I love you are actually very small.</p>
+        <div class="reasons">
+          <article class="reason reveal"><div class="reason-no">01</div><div><h3>Your eyes.</h3><p>There is something about your eyes that I could never really explain properly. I just know I love looking at them, and I love the way they can say so much without you saying anything.</p></div></article>
+          <article class="reason reveal delay-1"><div class="reason-no">02</div><div><h3>The way you talk to me.</h3><p>Sometimes it is just your voice, the way you speak to me, or the way you make a normal conversation feel like something I want to stay in a little longer.</p></div></article>
+          <article class="reason reveal delay-2"><div class="reason-no">03</div><div><h3>The way you feel safe with me.</h3><p>When you check on me, tell me things, put your hand in my hair, or simply relax enough to be completely yourself around me, I notice it. That comfort is one of the things I love most.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap">
+        <div class="section-label reveal">04 <span>our story</span></div>
+        <h2 class="section-title reveal">A few dates worth keeping.</h2>
+        <p class="section-sub reveal">Little moments can sit beside the big ones. They all count.</p>
+        <div class="story-grid">
+          <div class="story-intro reveal"><div class="year">2026</div><p>We had already been classmates since 11th standard. But on 21 May, after a confession, a little uncertainty, and a few days that somehow changed everything, we finally became a couple.</p></div>
+          <div class="timeline">
+            <article class="event reveal"><div class="event-date">21 May</div><div><h3>The day we became us.</h3><p>I had already been telling you that I loved you for a while. Then I finally confessed properly. You said we could be friends, and I honestly thought that was better than losing you completely. But you saw the effort I was making, and somehow within a few days, friendship became something more. On 21 May, you said it for the first time, and that became our beginning.</p></div></article>
+            <article class="event reveal"><div class="event-date">06 June</div><div><h3>Our first date as a couple.</h3><p>We had already spent so much time together as classmates, but this felt different. We went out, ate shawarma, walked around, and honestly, it was not some perfect movie date. It was simply ours. And that is exactly why I remember it.</p></div></article>
+            <article class="event reveal"><div class="event-date">26 June</div><div><h3>My birthday, but somehow your day too.</h3><p>That date became one of the most unforgettable ones for me because I got to spend it with you and the people who matter to me. You gave me food, flowers, a letter, a sweatshirt, and little details I still remember — including the A and S you wrote for us. I had my best friend beside me, I had you, and for me, that was the best kind of day.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="wrap">
+        <div class="section-label reveal">05 <span>a letter</span></div>
+        <h2 class="section-title reveal">Things I don't say enough.</h2>
+        <p class="section-sub reveal">This is where the website stops being a design and starts being a message from you.</p>
+        <div class="letter-grid">
+          <figure class="letter-photo reveal"><img src="images/her-7.jpg" alt="Replace with a meaningful photo"></figure>
+          <article class="letter-paper reveal delay-1">
+            <div class="small">a letter · 01 August 2026</div>
+            <h3>Dear you,</h3>
+            <p data-edit="letter-1">We were classmates long before we were a couple. We had all those ordinary days in 11th standard, and somewhere along the way, you became someone I cared about much more than I knew how to explain. I started saying I love you before you ever said it back. Then I finally confessed properly, and for a moment I thought maybe friendship was all we would have. I remember thinking that even having you as my friend was better than having nothing.</p>
+            <p data-edit="letter-2">But then you saw my effort. You understood what I meant. And just a few days later, everything changed. On 21 May, you said it for the first time, and suddenly the person who had been my classmate, then my friend, became the person I was dating. I still think that is one of the sweetest turns our story could have taken.</p>
+            <p data-edit="letter-3">I love your eyes. I love the way you talk to me. I love when you check on me, when you tell me things, when you are completely comfortable around me, and when you can just put your hand in my hair and make everything feel calm. I love that you let me see the real version of you. Even our arguments and imperfect moments are part of our story. We have not always understood each other perfectly or known exactly how to react, but we are still here, still trying, still choosing to understand each other.</p>
+            <p data-edit="letter-4">And I still think about our dates. The first one on 6 June — shawarma, walking around, nothing perfect, just ours. Then my birthday on 26 June, which became unforgettable because of you, my friends, the food, the flowers, the letter, the sweatshirt, and all those little details you put your heart into. Even the silly jokes and random moments, like our fries joke, have become the kind of memories I would never want to lose.</p>
+            <p data-edit="letter-5">I do not need our story to be perfect. I just want it to stay real. I want more ordinary days, more jokes that make no sense to anyone else, more conversations, more small moments, more of you being completely yourself around me. More things that we will look back on and say, “remember this?”</p>
+            <div class="sig">— your name</div>
+            <div class="sig-date">with love · always</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ending">
+      <div class="wrap reveal">
+        <div class="section-label">06 <span>for now</span></div>
+        <h2>And somehow,<br>it's still <em>you.</em></h2>
+        <p>Happy 1st August. I made this little place because some memories deserve a home of their own.</p>
+        <a href="#top">let's start again, slowly ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>made for one person · with a little too much care</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const music = document.getElementById('ourSong');
+      const musicBtn = document.getElementById('musicBtn');
+      const musicBox = document.querySelector('.music-box');
+      const musicError = document.getElementById('musicError');
+      const progress = document.getElementById('progress');
+      const reveals = document.querySelectorAll('.reveal');
+
+      if (!music || !musicBtn || !musicBox || !musicError) {
+        console.error('Music UI initialization failed: required element is missing.');
+        return;
+      }
+
+      function setMusicState(playing) {
+        musicBtn.classList.toggle('playing', playing);
+        const label = musicBtn.querySelector('span');
+        if (label) label.textContent = playing ? 'pause song' : 'our song';
+      }
+
+      function showMusicError(message) {
+        musicBox.classList.add('error');
+        musicError.textContent = message;
+        setMusicState(false);
+      }
+
+      music.addEventListener('loadedmetadata', () => {
+        musicBox.classList.remove('error');
+      });
+
+      music.addEventListener('canplay', () => {
+        musicBox.classList.remove('error');
+      });
+
+      music.addEventListener('error', () => {
+        console.warn('Audio error:', music.error);
+        showMusicError('The browser cannot load music/our-song.mp3. Check that the file is inside the music folder beside index.html and is named exactly our-song.mp3.');
+      });
+
+      musicBtn.addEventListener('click', async () => {
+        if (!music.src && !music.currentSrc) {
+          showMusicError('No song source found. Check music/our-song.mp3.');
+          return;
+        }
+
+        if (!music.paused) {
+          music.pause();
+          setMusicState(false);
+          return;
+        }
+
+        try {
+          await music.play();
+          setMusicState(true);
+        } catch (err) {
+          console.warn('Music playback failed:', err);
+          showMusicError('The song is there, but the browser could not start it. Tap the song button again.');
+        }
+      });
+
+      music.addEventListener('ended', () => setMusicState(false));
+
+      // Smoke tests for the music wiring.
+      console.assert(music instanceof HTMLAudioElement, 'Music test 1 failed: audio element missing');
+      console.assert(musicBtn instanceof HTMLButtonElement, 'Music test 2 failed: music button missing');
+      console.assert(!!music.querySelector('source[src="music/our-song.mp3"]'), 'Music test 3 failed: source path must be music/our-song.mp3');
+
+      function updateProgress() {
+        if (!progress) return;
+        const h = document.documentElement.scrollHeight - innerHeight;
+        progress.style.width = (h ? scrollY / h * 100 : 0) + '%';
+      }
+      addEventListener('scroll', updateProgress, {passive:true});
+      updateProgress();
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('show');
+              io.unobserve(entry.target);
+            }
+          });
+        }, {threshold:.12});
+        reveals.forEach(el => {
+          if (!el.classList.contains('show')) io.observe(el);
+        });
+      } else {
+        reveals.forEach(el => el.classList.add('show'));
+      }
+    });
+  </script>
+</body>
+</html>
